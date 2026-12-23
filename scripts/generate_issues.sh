@@ -261,6 +261,7 @@ backlog() {
     '7.172	type: test	area: sep1	test(sep1): parse typed identity fields and sanitize every kept string' \
     '7.173	type: security	area: sep1	security(sep1): block a rebinding resolver at dial time' \
     '7.174	type: bug	area: ci	fix(ci): sync_readme.py --check names the target that is stale' \
+    '7.175	type: test	area: model	test(account): pin Valid boundary behaviour at internal/model/account.go:16' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \
