@@ -347,6 +347,30 @@ func TestRenderBoundaryAndRepresentative(t *testing.T) {
 	})
 }
 
+func TestUsageErrorBoundaryAndRepresentative(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		name       string
+		message    string
+		wantOutput string
+	}{
+		{name: "empty message", wantOutput: "stellar-gauge: \n"},
+		{name: "representative message", message: "--network is required", wantOutput: "stellar-gauge: --network is required\n"},
+	} {
+		tc := tc
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			var stderr bytes.Buffer
+			if got := usageError(&stderr, tc.message); got != int(model.ExitUsage) {
+				t.Fatalf("usageError(%q) = %d, want %d", tc.message, got, model.ExitUsage)
+			}
+			if stderr.String() != tc.wantOutput {
+				t.Errorf("usageError(%q) wrote %q, want %q", tc.message, stderr.String(), tc.wantOutput)
+			}
+		})
+	}
+}
+
 func TestMainBoundaryAndRepresentative(t *testing.T) {
 	if os.Getenv("GAUGE_TEST_MAIN_HELPER") == "1" {
 		os.Args = []string{"stellar-gauge"}
