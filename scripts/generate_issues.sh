@@ -257,6 +257,10 @@ backlog() {
     '7.169	type: test	area: model	test(finding): pin normalize boundary behaviour at internal/model/finding.go:68' \
     '7.170	type: test	area: model	test(severity): pin Valid boundary behaviour at internal/model/severity.go:17' \
     '7.133	type: test	area: run	test(run): every Horizon fixture has a text and a JSON golden pair' \
+    '7.171	type: test	area: sep1	test(sep1): refuse non-ASCII home domains without echoing the name' \
+    '7.172	type: test	area: sep1	test(sep1): parse typed identity fields and sanitize every kept string' \
+    '7.173	type: security	area: sep1	security(sep1): block a rebinding resolver at dial time' \
+    '7.174	type: bug	area: ci	fix(ci): sync_readme.py --check names the target that is stale' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \
